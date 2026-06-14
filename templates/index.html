@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Customer Purchase Prediction AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Customer Purchase Prediction AI</h1>
+
+    <form action="/predict" method="POST">
+
+        <label>Age</label>
+        <input type="number" name="age" required>
+
+        <label>Estimated Salary</label>
+        <input type="number" name="salary" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+        <h2>{{ prediction }}</h2>
+        <p>Confidence: {{ probability }}%</p>
+
+        <div class="bar-container">
+            <div class="bar" style="width: {{ probability }}%;"></div>
+        </div>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
